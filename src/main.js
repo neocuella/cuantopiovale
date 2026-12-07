@@ -950,7 +950,7 @@ function share() {
   if (!c) return;
   // c/<id>/ tiene su propia vista previa (título e imagen de esa cosa) en WhatsApp, X, etc.
   const url = new URL(itemPath(c.item.id), siteRoot);
-  const text = `Según la imputación fiscal del caso ueno, el perjuicio preliminar estimado alcanza para 1 ${c.item.name} ${fmtPeriod(c.item.periodDays)} hasta el ${fmtDate(c.run.end)}.`;
+  const text = `Según el BCP, el déficit de ueno bank alcanza para 1 ${c.item.name} ${fmtPeriod(c.item.periodDays)} hasta el ${fmtDate(c.run.end)}.`;
   userTook();
   openShareSheet({
     url: url.href,

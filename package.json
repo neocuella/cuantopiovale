@@ -2,7 +2,7 @@
   "name": "cuantoesrealmente",
   "version": "0.1.0",
   "private": true,
-  "description": "¿Cuánto pio vale? Una forma visual de dimensionar el perjuicio patrimonial preliminar estimado en la imputación fiscal del caso ueno.",
+  "description": "¿Cuánto pio vale? Una forma visual de dimensionar el déficit patrimonial de ueno bank según el balance de exclusión del BCP.",
   "license": "MIT",
   "type": "module",
   "scripts": {

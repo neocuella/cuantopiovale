@@ -34,7 +34,7 @@ export function buildResult({ model, item, run, noScene, onMore, onShare, onOthe
       h('button', { class: 'btn', type: 'button', onclick: onShare, id: 'share-btn' }, 'Compartir'),
       h('button', { class: 'btn', type: 'button', onclick: onOther }, 'Otra cosa')
     ),
-    h('p', { class: 'result-fine' }, 'Según la imputación fiscal. No es una pérdida probada.')
+    h('p', { class: 'result-fine' }, 'Déficit de ueno bank según el BCP. No es una pérdida definitiva.')
   );
 }
 
@@ -118,8 +118,8 @@ export function buildDetails({ model, item, run, hitos, thumb, onShare, onReplay
     h(
       'p',
       { class: 'fineprint' },
-      `Perjuicio patrimonial preliminar estimado según la imputación fiscal del caso ueno: ${fmtGsWords(model.total)}. `,
-      'No es una pérdida probada; el caso está en investigación.'
+      `Déficit patrimonial de ueno bank según el balance de exclusión del BCP: ${fmtGsWords(model.total)}. `,
+      'No es una pérdida definitiva: depende de cuánto se recupere al vender sus activos.'
     ),
     h(
       'div',

@@ -1,7 +1,7 @@
 # ¿Cuánto pio vale?
 
-Un sitio visual para dimensionar una cifra enorme: el **perjuicio patrimonial preliminar estimado**
-que el Ministerio Público presentó en la imputación del llamado caso ueno.
+Un sitio visual para dimensionar una cifra enorme: el **déficit patrimonial de ueno bank** que el
+Banco Central del Paraguay (BCP) calculó en el balance de exclusión del banco, en el llamado caso ueno.
 
 La pregunta es simple: si compráramos o construyéramos **una cosa por día, empezando hoy**
 (una vivienda social, un aula, una ambulancia, una cama de terapia intensiva...), ¿qué fecha marcaría el
@@ -12,15 +12,20 @@ independiente.
 
 ## Sobre la cifra (leer antes de citar)
 
-- Es un perjuicio patrimonial **preliminar estimado**, según la imputación fiscal.
-- Corresponde a depósitos de instituciones estatales y previsionales.
-- **No es un monto probado como perdido.** El caso está en etapa de investigación: las personas
-  imputadas no fueron acusadas ni condenadas, y parte de los depósitos se está devolviendo a
-  través del Fondo de Garantía.
+- Es el **déficit patrimonial** de ueno bank según el balance de exclusión que aprobó el BCP el
+  3 de diciembre de 2026: Gs. 12.095.995 millones (unos US$ 1.900 millones). Es lo que le faltaría
+  al banco para pagar sus deudas con lo que tiene: bonos, otras obligaciones, lo que adelantó el
+  Fondo de Garantía y depósitos del sector público.
+- **No es una pérdida definitiva.** El BCP registró en cero los activos de valor incierto; lo que
+  se recupere al venderlos puede achicar la cifra. La investigación judicial sigue abierta y nadie
+  fue condenado.
+- Hasta diciembre de 2026 el sitio usaba otra cifra: el perjuicio patrimonial preliminar estimado
+  en la imputación fiscal (unos US$ 813 millones, solo depósitos públicos). Sigue en los CSV con
+  `use=0`.
 - El sitio no nombra a ninguna persona y no usa la marca, el logo ni los colores del banco.
 
-Si escribís sobre esto, usá siempre la atribución: "según la imputación fiscal", "perjuicio
-patrimonial preliminar estimado".
+Si escribís sobre esto, usá siempre la atribución: "según el balance de exclusión del BCP",
+"déficit patrimonial".
 
 ## Cómo correrlo
 
@@ -48,8 +53,9 @@ si los datos no pasan la validación, no se publica nada. También se puede publ
 **Todo número que muestra el sitio sale de los CSV de [`data/`](data/).** No hay cifras escritas
 en el código. La explicación completa está en [`data/README.md`](data/README.md). En corto:
 
-1. La cifra es la suma de los dos componentes de `data/caso.csv`. La parte en dólares se pasa a
-   guaraníes con el tipo de cambio marcado `use=1` en `data/tipo_de_cambio.csv`.
+1. La cifra es la suma de las filas de `data/caso.csv` con `use=1` (hoy, una sola: el déficit en
+   guaraníes). Para mostrarla en dólares se usa el tipo de cambio marcado `use=1` en
+   `data/tipo_de_cambio.csv`.
 2. El costo de cada cosa es la **mediana** de sus filas con `use=1` en `data/precios.csv`. Si las
    filas tienen la columna `component_es` (por ejemplo, la cama de terapia intensiva: cama,
    monitor y respirador), se saca la mediana de cada componente y se suman.

@@ -11,7 +11,7 @@ const W = 1200, H = 630, PAD = 64;
 const INK = '#17161c', INK2 = '#4a4650', MUTED = '#6b6570', ACCENT = '#ff4f1f', ACCENT_INK = '#b8340c';
 const FONT = "'Geist', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif";
 const DOMAIN = 'cuantopiovale.rickovelar.com';
-const FINE = 'Según la imputación fiscal. No es una pérdida probada.';
+const FINE = 'Déficit de ueno bank según el BCP. No es una pérdida definitiva.';
 
 const items = model.items.filter((i) => i.enabled && i.usedCount > 0);
 const usd = `US$ ${fmtMillions(model.totalUSD)}`;

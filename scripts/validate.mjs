@@ -13,8 +13,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
 
 const REQUIRED = {
-  caso: ['component_id', 'amount', 'currency', 'description_es', 'as_of', 'stated_by', 'document', 'status_es'],
-  caso_fuentes: ['outlet', 'published', 'url', 'what_it_states_es', 'notes_es'],
+  caso: ['component_id', 'amount', 'currency', 'description_es', 'as_of', 'stated_by', 'document', 'status_es', 'use'],
+  caso_fuentes: ['outlet', 'published', 'url', 'what_it_states_es', 'notes_es', 'use'],
   tipo_de_cambio: ['date', 'pyg_per_usd', 'type', 'source_url', 'use', 'notes_es'],
   items: ['id', 'enabled', 'order', 'category', 'name_es', 'name_plural_es', 'period_days', 'confidence', 'method_es', 'caveat_es', 'model', 'emoji'],
   precios: ['item_id', 'use', 'year', 'entity', 'description_es', 'tender_id', 'total', 'quantity', 'unit_price', 'currency', 'source_type', 'url', 'notes_es'],
@@ -65,11 +65,15 @@ for (const r of tables.tipo_de_cambio.rows) {
 for (const r of tables.caso.rows) {
   if (!(num(r.amount) > 0)) err('caso.csv', r.__line, `amount no es un número válido: "${r.amount}"`);
   if (!CURRENCIES.includes(r.currency)) err('caso.csv', r.__line, `currency desconocida: "${r.currency}"`);
+  if (!is01(r.use)) err('caso.csv', r.__line, `use tiene que ser 0 o 1: "${r.use}"`);
 }
+if (!tables.caso.rows.some((r) => r.use === '1')) err('caso.csv', 0, 'tiene que haber al menos una fila con use=1 (la cifra que usa el sitio)');
 for (const r of tables.caso_fuentes.rows) {
   if (!isUrl(r.url)) err('caso_fuentes.csv', r.__line, 'falta la URL');
   if (!parseISODate(r.published)) err('caso_fuentes.csv', r.__line, `fecha inválida: "${r.published}"`);
+  if (!is01(r.use)) err('caso_fuentes.csv', r.__line, `use tiene que ser 0 o 1: "${r.use}"`);
 }
+if (!tables.caso_fuentes.rows.some((r) => r.use === '1')) err('caso_fuentes.csv', 0, 'tiene que haber al menos una fuente con use=1');
 
 // 4. Items
 const itemIds = new Set();

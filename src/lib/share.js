@@ -25,11 +25,11 @@ export function itemIdFromPath(pathname) {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
-/** "Los US$ 813 millones del caso ueno podrían comprar 1.234 viviendas sociales" (igual que la tarjeta del resultado) */
+/** "Los US$ 1.916 millones del caso ueno podrían comprar 1.234 viviendas sociales" (igual que la tarjeta del resultado) */
 export function itemTitle(model, item) {
   return `Los US$ ${fmtMillions(model.totalUSD)} del caso ueno podrían comprar ${unitsLabel(item.units, item)}`;
 }
 
 export function itemDescription(item) {
-  return `Si compráramos 1 ${item.name} ${fmtPeriod(item.periodDays)} desde hoy, ¿hasta cuándo alcanza? Según la imputación fiscal; no es una pérdida probada.`;
+  return `Si compráramos 1 ${item.name} ${fmtPeriod(item.periodDays)} desde hoy, ¿hasta cuándo alcanza? Déficit de ueno bank según el BCP; no es una pérdida definitiva.`;
 }

@@ -14,9 +14,9 @@ export const SOURCE_TYPES = {
 
 export function renderHero(model) {
   const doc = model.components[0]?.document || '';
-  // el monto en dólares, sin decimales ("US$ 813 millones"), y el monto completo en guaraníes
+  // el monto en dólares, sin decimales ("US$ 1.916 millones"), y el monto completo en guaraníes
   setChildren($('#fig-usd'), `US$ ${fmtMillions(model.totalUSD)}`);
-  // el mismo monto en la pregunta de las tarjetas ("los 813 palos verdes")
+  // el mismo monto en la pregunta de las tarjetas ("los 1.916 palos verdes")
   setChildren($('#pick-usd'), fmtNum(Math.round(model.totalUSD / 1e6)));
   // el asterisco lleva a la nota de abajo, que empieza con el mismo asterisco
   setChildren($('#fig-gs'), fmtGs(model.total), h('span', { class: 'ast', 'aria-hidden': 'true' }, '*'));
@@ -24,17 +24,18 @@ export function renderHero(model) {
     $('#lede'),
     h('span', { class: 'ast', 'aria-hidden': 'true' }, '* '),
     'Es el ',
-    h('strong', {}, 'perjuicio patrimonial preliminar estimado'),
-    ' en el caso ueno, según la imputación fiscal.'
+    h('strong', {}, 'déficit patrimonial de ueno bank'),
+    ', según el balance de exclusión del Banco Central del Paraguay.'
   );
-  setChildren($('#fig-src'), `Fuente: ${doc}, citada por la prensa.`);
+  setChildren($('#fig-src'), `Fuente: ${doc}, citado por la prensa.`);
 }
 
 export function renderAbout(model) {
   const r = model.rate;
   const section = (cls, title, ...kids) => h('section', { class: `about-sec ${cls}` }, h('h3', { class: 'about-h' }, title), ...kids);
 
-  // La cifra: el total grande, sus dos partes lado a lado y la advertencia aparte.
+  // La cifra: el total grande, sus partes lado a lado (si tiene más de una) y la advertencia aparte.
+  const multi = model.components.length > 1;
   const parts = model.components.map((c) =>
     h(
       'div',
@@ -51,8 +52,9 @@ export function renderAbout(model) {
     h(
       'p',
       { class: 'about-p' },
-      'Es el perjuicio patrimonial preliminar estimado por el Ministerio Público en la imputación del caso ueno. ',
-      'Corresponde a depósitos de instituciones estatales y previsionales.'
+      'Es el déficit patrimonial de ueno bank según el balance de exclusión que aprobó el Banco Central del Paraguay: ',
+      'lo que le faltaría al banco para pagar sus deudas con lo que tiene. ',
+      'Incluye bonos, otras obligaciones, lo que adelantó el Fondo de Garantía a los ahorristas y depósitos del sector público.'
     ),
     h(
       'div',
@@ -62,15 +64,18 @@ export function renderAbout(model) {
         { class: 'fig-total' },
         h('span', { class: 'fig-k' }, 'Total usado'),
         h('strong', { class: 'fig-big' }, fmtGs(model.total)),
-        h('span', { class: 'fig-conv' }, `${fmtGsWords(model.total)} · ≈ US$ ${fmtMillions(model.totalUSD)}`)
+        h('span', { class: 'fig-conv' }, `${fmtGsWords(model.total)} · ≈ US$ ${fmtMillions(model.totalUSD)}`),
+        // una sola parte: su descripción va con el total
+        multi ? null : h('span', { class: 'fig-desc' }, `${model.components[0].description}. Datos al ${fmtISO(model.components[0].asOf)}.`)
       ),
-      h('div', { class: 'fig-parts' }, parts)
+      multi ? h('div', { class: 'fig-parts' }, parts) : null
     ),
     h(
       'p',
       { class: 'about-note' },
-      h('strong', {}, 'No es un monto probado como perdido. '),
-      'El caso está en etapa de investigación, las personas imputadas no fueron acusadas ni condenadas, y parte de los depósitos se está devolviendo a través del Fondo de Garantía.'
+      h('strong', {}, 'No es una pérdida definitiva. '),
+      'El BCP registró en cero los activos de valor incierto: lo que se recupere al venderlos puede achicar la cifra. ',
+      'La investigación judicial del caso sigue abierta y nadie fue condenado.'
     )
   );
 
@@ -81,7 +86,7 @@ export function renderAbout(model) {
     h(
       'ol',
       { class: 'steps' },
-      h('li', {}, 'Se suman las dos partes de la cifra. La parte en dólares se pasa a guaraníes.'),
+      h('li', {}, 'La cifra está en guaraníes. Para mostrarla en dólares se usa el tipo de cambio de abajo.'),
       h('li', {}, 'El costo de cada cosa es la mediana de los precios encontrados, con fuente. Se usan datos de 2024 en adelante, salvo cuando hay muy pocos.'),
       h('li', {}, 'Se divide la cifra por ese costo y se redondea hacia abajo.'),
       h('li', {}, 'Se compra una unidad por período (casi siempre, una por día), empezando hoy.')
@@ -100,7 +105,7 @@ export function renderAbout(model) {
   const fuentes = section(
     'about-src',
     'De dónde sale la cifra',
-    h('p', { class: 'about-p muted' }, 'La cifra sale de notas de prensa; el acta de imputación no fue encontrada publicada.'),
+    h('p', { class: 'about-p muted' }, 'El BCP aprobó el balance el 3 de diciembre de 2026. Las cifras vienen de las notas de prensa que lo informaron; el comunicado del BCP está al final.'),
     h(
       'ul',
       { class: 'src-list' },

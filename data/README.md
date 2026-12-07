@@ -5,8 +5,8 @@ Son CSV en UTF-8, con coma como separador y punto como separador decimal.
 
 | Archivo | Qué contiene |
 |---|---|
-| `caso.csv` | Los dos componentes de la cifra de la imputación fiscal (guaraníes y dólares). |
-| `caso_fuentes.csv` | Las notas de prensa de donde sale la cifra y qué dice cada una. |
+| `caso.csv` | La cifra que usa el sitio (`use=1`) y las cifras anteriores, como referencia (`use=0`). |
+| `caso_fuentes.csv` | Las notas de prensa y el comunicado de donde sale la cifra, y qué dice cada una. |
 | `tipo_de_cambio.csv` | Tipo de cambio del BCP. La fila con `use=1` es la que usa el sitio. |
 | `items.csv` | Las cosas con las que se compara la cifra. `enabled=1` son las que se muestran. |
 | `precios.csv` | Cada precio encontrado para cada cosa, con su fuente. |
@@ -15,7 +15,7 @@ Son CSV en UTF-8, con coma como separador y punto como separador decimal.
 
 ## Cómo se calcula
 
-1. **La cifra.** Se suman los dos componentes de `caso.csv`. La parte en dólares se pasa a
+1. **La cifra.** Se suman las filas de `caso.csv` con `use=1`. Si alguna parte está en dólares, se pasa a
    guaraníes con el tipo de cambio marcado `use=1` en `tipo_de_cambio.csv`. Todo el cálculo
    se hace en guaraníes, porque la mayor parte de la cifra y casi todos los precios están en
    guaraníes y el dólar varió mucho en 2026.
@@ -47,16 +47,26 @@ Son CSV en UTF-8, con coma como separador y punto como separador decimal.
 
 ## Sobre la cifra
 
-Es un **perjuicio patrimonial preliminar estimado** por el Ministerio Público en la imputación
-del 7 de noviembre de 2026 (Causa Penal N.º 92/2026). Corresponde a depósitos de instituciones
-estatales y previsionales en ueno bank a septiembre de 2026. No es un monto probado como
-perdido ni robado: el caso está en etapa de investigación, las personas imputadas no fueron
-acusadas ni condenadas, y parte de los depósitos se está devolviendo a través del Fondo de
-Garantía. La cifra sale de notas de prensa; el acta de imputación no fue encontrada publicada.
+Es el **déficit patrimonial** de ueno bank según el balance de exclusión que aprobó el Directorio
+del Banco Central del Paraguay el 3 de diciembre de 2026: Gs. 12.095.995 millones. Es lo que le
+faltaría al banco para pagar sus deudas con sus activos (Gs. 9.512.080 millones transferibles):
+bonos locales e internacionales, otras obligaciones, lo que adelantó el Fondo de Garantía de
+Depósitos y depósitos del sector público.
+
+No es una pérdida definitiva: el BCP registró en cero los activos de valor incierto, y lo que se
+recupere al venderlos puede achicar la cifra. La cifra exacta sale de notas de prensa; el
+comunicado del BCP pedía una verificación anti-bots y no se pudo leer completo.
+
+Hasta diciembre de 2026 el sitio usaba el **perjuicio patrimonial preliminar estimado** por el
+Ministerio Público en la imputación del 7 de noviembre de 2026 (Causa Penal N.º 92/2026): los
+depósitos de instituciones estatales y previsionales en ueno bank a septiembre de 2026
+(Gs. 3.608.550.782.201 más US$ 233.400.495). Esas filas siguen en `caso.csv` y
+`caso_fuentes.csv` con `use=0`.
 
 ## Pendientes conocidos
 
-- Leer la cifra directamente del acta de imputación cuando se publique.
+- Leer la cifra directamente del balance de exclusión del BCP (hoy: notas de prensa).
+- Actualizar la cifra cuando se conozca la pérdida final, después de la venta de activos.
 - Precio oficial de lista de la Toyota Hilux en Paraguay (hoy: anuncio de concesionaria).
 - Precio del Lamborghini en Paraguay (hoy: precio de lista de Estados Unidos de 2022).
 - Confirmar el salario mínimo en la Gaceta Oficial.

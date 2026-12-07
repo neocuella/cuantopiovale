@@ -74,7 +74,8 @@ export function toPYG(amount, currency, rate) {
 export function buildModel(tables) {
   const rate = exchangeRate(tables);
 
-  const components = tables.caso.rows.map((r) => ({
+  // solo las filas en uso (use=1); las demás quedan en el CSV como referencia (cifras anteriores)
+  const components = tables.caso.rows.filter((r) => r.use === '1').map((r) => ({
     id: r.component_id,
     amount: num(r.amount),
     currency: r.currency,
@@ -156,7 +157,7 @@ export function buildModel(tables) {
     approximate: /aproximad/i.test(r.notes_es || ''),
   }));
 
-  const sources = tables.caso_fuentes.rows.map((r) => ({
+  const sources = tables.caso_fuentes.rows.filter((r) => r.use === '1').map((r) => ({
     outlet: r.outlet,
     published: r.published,
     url: r.url,
