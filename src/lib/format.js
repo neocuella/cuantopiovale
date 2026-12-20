@@ -15,6 +15,11 @@ export function fmtGs(value) {
   return 'Gs. ' + fmtNum(Math.round(value));
 }
 
+/** La cifra del caso: con todos los dígitos, o "Gs. 12,7 billones" si la fuente la publicó redondeada. */
+export function fmtGsTotal(value, approx) {
+  return approx ? `Gs. ${fmtNum(value / 1e12, 1)} billones` : fmtGs(value);
+}
+
 /** Monto en palabras: "5,06 billones", "96,0 millones", "8,86 millones", "4.293 millones". */
 export function amountWords(value) {
   const abs = Math.abs(value);

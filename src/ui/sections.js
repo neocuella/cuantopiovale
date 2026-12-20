@@ -1,7 +1,7 @@
 // Portada y "Sobre los datos". Todas las cifras salen del modelo.
 
 import { h, setChildren, extLink, $ } from './dom.js';
-import { fmtNum, fmtGs, fmtGsWords, fmtMillions, fmtISO } from '../lib/format.js';
+import { fmtNum, fmtGs, fmtGsWords, fmtGsTotal, fmtMillions, fmtISO } from '../lib/format.js';
 import { DATA_FILES } from '../lib/data.js';
 
 export const SOURCE_TYPES = {
@@ -14,20 +14,20 @@ export const SOURCE_TYPES = {
 
 export function renderHero(model) {
   const doc = model.components[0]?.document || '';
-  // el monto en dólares, sin decimales ("US$ 1.916 millones"), y el monto completo en guaraníes
+  // el monto en dólares, sin decimales ("US$ 2.023 millones"), y el monto en guaraníes (redondeado si la fuente lo publicó así)
   setChildren($('#fig-usd'), `US$ ${fmtMillions(model.totalUSD)}`);
-  // el mismo monto en la pregunta de las tarjetas ("los 1.916 palos verdes")
+  // el mismo monto en la pregunta de las tarjetas ("los 2.023 palos verdes")
   setChildren($('#pick-usd'), fmtNum(Math.round(model.totalUSD / 1e6)));
   // el asterisco lleva a la nota de abajo, que empieza con el mismo asterisco
-  setChildren($('#fig-gs'), fmtGs(model.total), h('span', { class: 'ast', 'aria-hidden': 'true' }, '*'));
+  setChildren($('#fig-gs'), fmtGsTotal(model.total, model.totalApprox), h('span', { class: 'ast', 'aria-hidden': 'true' }, '*'));
   setChildren(
     $('#lede'),
     h('span', { class: 'ast', 'aria-hidden': 'true' }, '* '),
     'Es el ',
     h('strong', {}, 'déficit patrimonial de ueno bank'),
-    ', según el balance de exclusión del Banco Central del Paraguay.'
+    ', según el Banco Central del Paraguay.'
   );
-  setChildren($('#fig-src'), `Fuente: ${doc}, citado por la prensa.`);
+  setChildren($('#fig-src'), `Fuente: ${doc}, citado por la prensa.${model.totalApprox ? ' Cifra aproximada.' : ''}`);
 }
 
 export function renderAbout(model) {
@@ -52,9 +52,9 @@ export function renderAbout(model) {
     h(
       'p',
       { class: 'about-p' },
-      'Es el déficit patrimonial de ueno bank según el balance de exclusión que aprobó el Banco Central del Paraguay: ',
-      'lo que le faltaría al banco para pagar sus deudas con lo que tiene. ',
-      'Incluye bonos, otras obligaciones, lo que adelantó el Fondo de Garantía a los ahorristas y depósitos del sector público.'
+      'Es el déficit patrimonial de ueno bank según el Banco Central del Paraguay, después de evaluar los activos del banco: ',
+      'lo que le faltaría para pagar sus obligaciones con los activos que se pueden transferir a otros bancos. ',
+      'Esas obligaciones incluyen bonos, lo que adelantó el Fondo de Garantía a los ahorristas y depósitos del sector público.'
     ),
     h(
       'div',
@@ -63,8 +63,8 @@ export function renderAbout(model) {
         'div',
         { class: 'fig-total' },
         h('span', { class: 'fig-k' }, 'Total usado'),
-        h('strong', { class: 'fig-big' }, fmtGs(model.total)),
-        h('span', { class: 'fig-conv' }, `${fmtGsWords(model.total)} · ≈ US$ ${fmtMillions(model.totalUSD)}`),
+        h('strong', { class: 'fig-big' }, fmtGsTotal(model.total, model.totalApprox)),
+        h('span', { class: 'fig-conv' }, model.totalApprox ? `≈ US$ ${fmtMillions(model.totalUSD)} · cifra aproximada, publicada redondeada` : `${fmtGsWords(model.total)} · ≈ US$ ${fmtMillions(model.totalUSD)}`),
         // una sola parte: su descripción va con el total
         multi ? null : h('span', { class: 'fig-desc' }, `${model.components[0].description}. Datos al ${fmtISO(model.components[0].asOf)}.`)
       ),
@@ -74,7 +74,7 @@ export function renderAbout(model) {
       'p',
       { class: 'about-note' },
       h('strong', {}, 'No es una pérdida definitiva. '),
-      'El BCP registró en cero los activos de valor incierto: lo que se recupere al venderlos puede achicar la cifra. ',
+      'Según el BCP, el déficit no representa necesariamente una pérdida definitiva por ese monto y todavía puede cambiar: depende de cuánto se recupere al vender los activos. ',
       'La investigación judicial del caso sigue abierta y nadie fue condenado.'
     )
   );
@@ -105,7 +105,7 @@ export function renderAbout(model) {
   const fuentes = section(
     'about-src',
     'De dónde sale la cifra',
-    h('p', { class: 'about-p muted' }, 'El BCP aprobó el balance el 3 de diciembre de 2026. Las cifras vienen de las notas de prensa que lo informaron; el comunicado del BCP está al final.'),
+    h('p', { class: 'about-p muted' }, 'El BCP informó esta cifra el 17 de diciembre de 2026, después de evaluar los activos del banco. Las cifras vienen de las notas de prensa que la informaron.'),
     h(
       'ul',
       { class: 'src-list' },

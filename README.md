@@ -1,7 +1,7 @@
 # ¿Cuánto pio vale?
 
 Un sitio visual para dimensionar una cifra enorme: el **déficit patrimonial de ueno bank** que el
-Banco Central del Paraguay (BCP) calculó en el balance de exclusión del banco, en el llamado caso ueno.
+Banco Central del Paraguay (BCP) calculó después de evaluar los activos del banco, en el llamado caso ueno.
 
 La pregunta es simple: si compráramos o construyéramos **una cosa por día, empezando hoy**
 (una vivienda social, un aula, una ambulancia, una cama de terapia intensiva...), ¿qué fecha marcaría el
@@ -12,19 +12,22 @@ independiente.
 
 ## Sobre la cifra (leer antes de citar)
 
-- Es el **déficit patrimonial** de ueno bank según el balance de exclusión que aprobó el BCP el
-  3 de diciembre de 2026: Gs. 12.095.995 millones (unos US$ 1.900 millones). Es lo que le faltaría
-  al banco para pagar sus deudas con lo que tiene: bonos, otras obligaciones, lo que adelantó el
-  Fondo de Garantía y depósitos del sector público.
-- **No es una pérdida definitiva.** El BCP registró en cero los activos de valor incierto; lo que
-  se recupere al venderlos puede achicar la cifra. La investigación judicial sigue abierta y nadie
-  fue condenado.
+- Es el **déficit patrimonial** de ueno bank según el informe técnico que el BCP difundió el
+  17 de diciembre de 2026: unos Gs. 12,7 billones (cerca de US$ 2.020 millones). El BCP lo publicó
+  redondeado. Es lo que le faltaría al banco para pagar sus obligaciones (Gs. 22,2 billones) con
+  los activos que se pueden transferir a otros bancos (Gs. 9,5 billones): bonos, lo que adelantó
+  el Fondo de Garantía y depósitos del sector público, entre otras.
+- **No es una pérdida definitiva.** Según el BCP, el déficit no representa necesariamente una
+  pérdida económica definitiva por ese monto y todavía puede cambiar: depende de cuánto se
+  recupere al vender los activos. La investigación judicial sigue abierta y nadie fue condenado.
+- El 3 de diciembre de 2026, en el balance de exclusión, el BCP había calculado un déficit de
+  Gs. 12.095.995 millones. Subió al bajar el valor de la cartera de créditos y de las inversiones.
 - Hasta diciembre de 2026 el sitio usaba otra cifra: el perjuicio patrimonial preliminar estimado
   en la imputación fiscal (unos US$ 813 millones, solo depósitos públicos). Sigue en los CSV con
   `use=0`.
 - El sitio no nombra a ninguna persona y no usa la marca, el logo ni los colores del banco.
 
-Si escribís sobre esto, usá siempre la atribución: "según el balance de exclusión del BCP",
+Si escribís sobre esto, usá siempre la atribución: "según el Banco Central del Paraguay",
 "déficit patrimonial".
 
 ## Cómo correrlo

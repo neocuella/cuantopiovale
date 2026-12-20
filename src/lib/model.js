@@ -85,8 +85,10 @@ export function buildModel(tables) {
     statedBy: r.stated_by,
     document: r.document,
     status: r.status_es,
+    approx: r.approx === '1', // la fuente publica la cifra redondeada
   }));
   const total = components.reduce((s, c) => s + c.pyg, 0);
+  const totalApprox = components.some((c) => c.approx);
 
   const prices = tables.precios.rows.map((r) => ({
     itemId: r.item_id,
@@ -165,7 +167,7 @@ export function buildModel(tables) {
     notes: r.notes_es,
   }));
 
-  return { rate, components, total, totalUSD: total / rate.value, prices, items, refs, hitos, sources };
+  return { rate, components, total, totalApprox, totalUSD: total / rate.value, prices, items, refs, hitos, sources };
 }
 
 /** Línea de tiempo de una cosa a partir de una fecha de inicio. */

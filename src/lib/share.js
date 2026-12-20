@@ -25,7 +25,7 @@ export function itemIdFromPath(pathname) {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
-/** "Los US$ 1.916 millones del caso ueno podrían comprar 1.234 viviendas sociales" (igual que la tarjeta del resultado) */
+/** "Los US$ 2.023 millones del caso ueno podrían comprar 1.234 viviendas sociales" (igual que la tarjeta del resultado) */
 export function itemTitle(model, item) {
   return `Los US$ ${fmtMillions(model.totalUSD)} del caso ueno podrían comprar ${unitsLabel(item.units, item)}`;
 }

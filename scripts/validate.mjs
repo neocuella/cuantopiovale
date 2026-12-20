@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
 
 const REQUIRED = {
-  caso: ['component_id', 'amount', 'currency', 'description_es', 'as_of', 'stated_by', 'document', 'status_es', 'use'],
+  caso: ['component_id', 'amount', 'currency', 'description_es', 'as_of', 'stated_by', 'document', 'status_es', 'use', 'approx'],
   caso_fuentes: ['outlet', 'published', 'url', 'what_it_states_es', 'notes_es', 'use'],
   tipo_de_cambio: ['date', 'pyg_per_usd', 'type', 'source_url', 'use', 'notes_es'],
   items: ['id', 'enabled', 'order', 'category', 'name_es', 'name_plural_es', 'period_days', 'confidence', 'method_es', 'caveat_es', 'model', 'emoji'],
@@ -66,6 +66,7 @@ for (const r of tables.caso.rows) {
   if (!(num(r.amount) > 0)) err('caso.csv', r.__line, `amount no es un número válido: "${r.amount}"`);
   if (!CURRENCIES.includes(r.currency)) err('caso.csv', r.__line, `currency desconocida: "${r.currency}"`);
   if (!is01(r.use)) err('caso.csv', r.__line, `use tiene que ser 0 o 1: "${r.use}"`);
+  if (!is01(r.approx)) err('caso.csv', r.__line, `approx tiene que ser 0 o 1: "${r.approx}"`);
 }
 if (!tables.caso.rows.some((r) => r.use === '1')) err('caso.csv', 0, 'tiene que haber al menos una fila con use=1 (la cifra que usa el sitio)');
 for (const r of tables.caso_fuentes.rows) {

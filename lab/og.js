@@ -2,7 +2,7 @@
 // Solo para desarrollo: el botón las manda a vite.config.js (/__og), que las guarda en public/og/.
 
 import { model } from '../src/lib/data.js';
-import { fmtGs, fmtMillions, fmtNum } from '../src/lib/format.js';
+import { fmtGsTotal, fmtMillions, fmtNum } from '../src/lib/format.js';
 import { renderPortraits } from '../src/scene/thumbs.js';
 import { ogImagePath } from '../src/lib/share.js';
 import geistUrl from '../src/fonts/Geist-Variable.woff2'; // la misma tipografía del sitio
@@ -152,7 +152,7 @@ function drawHome(ctx, portrait) {
   ctx.font = font(800, 36);
   ctx.letterSpacing = `${-0.01 * 36}px`;
   ctx.fillStyle = ACCENT_INK;
-  ctx.fillText(fmtGs(model.total), PAD, y + 62);
+  ctx.fillText(fmtGsTotal(model.total, model.totalApprox), PAD, y + 62);
 }
 
 function toBlob(canvas) {

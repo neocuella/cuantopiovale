@@ -3,7 +3,7 @@
 // - buildDetails: el resto (de dónde sale el costo, fuentes, hitos), que se abre en una ventana.
 
 import { h, extLink, capitalize } from './dom.js';
-import { fmtNum, fmtGs, fmtGsWords, fmtDate, fmtDuration, fmtPeriod, fmtMillions, unitsLabel } from '../lib/format.js';
+import { fmtNum, fmtGs, fmtGsWords, fmtGsTotal, fmtDate, fmtDuration, fmtPeriod, fmtMillions, unitsLabel } from '../lib/format.js';
 import { SOURCE_TYPES } from './sections.js';
 
 export function buildResult({ model, item, run, noScene, onMore, onShare, onOther }) {
@@ -118,7 +118,7 @@ export function buildDetails({ model, item, run, hitos, thumb, onShare, onReplay
     h(
       'p',
       { class: 'fineprint' },
-      `Déficit patrimonial de ueno bank según el balance de exclusión del BCP: ${fmtGsWords(model.total)}. `,
+      `Déficit patrimonial de ueno bank según el BCP: ${fmtGsTotal(model.total, model.totalApprox)}. `,
       'No es una pérdida definitiva: depende de cuánto se recupere al vender sus activos.'
     ),
     h(
