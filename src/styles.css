@@ -2616,3 +2616,90 @@ a {
   font-size: 0.78rem;
   line-height: 1.35;
 }
+
+/* ——— Carga de la corrida: nada aparece hasta que el calendario, las figuras y los números estén
+   listos; después todo entra junto. El cartel solo se ve si la carga tarda. ——— */
+.run.loading canvas,
+.run.loading .hud,
+.run.loading .dock,
+.run.loading .nav,
+.run.loading .pins,
+.run.loading .cell-tip {
+  opacity: 0;
+  pointer-events: none;
+}
+.run.from-pick .nav {
+  animation: fadein 0.45s ease both;
+}
+.run-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.run.loading .run-loader {
+  visibility: visible;
+  animation: loader-in 0.3s ease 0.25s both;
+}
+@keyframes loader-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* una semana que se va marcando, día por día */
+.run-loader-days {
+  display: grid;
+  grid-template-columns: repeat(7, 18px);
+  gap: 1px;
+  padding: 1px;
+  background: var(--rule);
+}
+.run-loader-days i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  animation: loader-day 1.4s ease-in-out infinite;
+}
+.run-loader-days i:nth-child(2) { animation-delay: 0.1s; }
+.run-loader-days i:nth-child(3) { animation-delay: 0.2s; }
+.run-loader-days i:nth-child(4) { animation-delay: 0.3s; }
+.run-loader-days i:nth-child(5) { animation-delay: 0.4s; }
+.run-loader-days i:nth-child(6) { animation-delay: 0.5s; }
+.run-loader-days i:nth-child(7) { animation-delay: 0.6s; }
+@keyframes loader-day {
+  0%,
+  15% {
+    background: #fff;
+  }
+  35%,
+  60% {
+    background: var(--accent);
+  }
+  85%,
+  100% {
+    background: #fff;
+  }
+}
+.run-loader-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-loader-days i {
+    animation: none;
+    background: var(--accent);
+  }
+}

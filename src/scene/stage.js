@@ -844,6 +844,36 @@ export class Stage {
    * los años siguientes (y sus hitos) no se dibujan hasta que la fecha llega a ellos, para que no
    * se adivine dónde termina. Con `day` al final (o más), se ve todo.
    */
+  /**
+   * Deja listo el primer cuadro de la corrida sin animaciones: cámara en su lugar, figuras de los
+   * meses que se ven cargadas, shaders compilados y sombra dibujada. Así, cuando la corrida
+   * aparece, aparece entera y sin el tirón del primer cuadro. Se resuelve un par de cuadros
+   * después (o enseguida, si la pestaña no dibuja cuadros).
+   */
+  warmUp() {
+    if (!this.c) return Promise.resolve();
+    const snap = this.snap;
+    this.snap = true;
+    this.follow(true);
+    try {
+      this.renderer.compile(this.scene, this.camera);
+    } catch {
+      /* si no se puede compilar antes, se compila al dibujar */
+    }
+    this.frame(performance.now(), 0);
+    this.snap = snap;
+    const twoFrames = new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    return Promise.race([twoFrames, new Promise((res) => setTimeout(res, 150))]);
+  }
+
+  /** Al aparecer la corrida: la figura de hoy (ya cargada, armada) se vuelve a armar pieza por pieza. */
+  replayIntro() {
+    if (!this.mesh || !this.hasLoaded || this.bought <= 0 || this.snap) return;
+    this.mesh.count = this.lod.count = this.shadow.count = 0;
+    this.applyCount(0, true, performance.now());
+    this.wake();
+  }
+
   setReveal(day) {
     const c = this.c;
     if (!c || !this.years) return;

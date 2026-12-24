@@ -137,7 +137,7 @@ async function openPicker(focusItem = selected) {
   document.body.classList.add('running');
   hero?.setSuspended(true);
   runEl.hidden = false;
-  runEl.classList.remove('ended', 'playing', 'from-pick', 'dealing');
+  runEl.classList.remove('ended', 'playing', 'from-pick', 'dealing', 'loading');
   endEl.hidden = true;
   closeInfo();
   picking = true;
@@ -184,8 +184,6 @@ async function pick(item) {
   await picker.dealOut(item.id);
   if (token !== pickToken || !picking) return;
   closePicker();
-  runEl.classList.add('from-pick');
-  setTimeout(() => runEl.classList.remove('from-pick'), 700);
   openRun(item);
 }
 
@@ -247,6 +245,8 @@ async function openRun(item) {
   document.body.classList.add('running');
   runEl.hidden = false;
   runEl.classList.remove('ended');
+  // nada de la corrida se ve hasta que esté todo listo (ver reveal, más abajo)
+  runEl.classList.add('loading');
   endEl.hidden = true;
   closeInfo();
   clearHitos();
@@ -285,6 +285,7 @@ async function openRun(item) {
   setChildren(hud.live, `Empieza: 1 ${item.name} ${fmtPeriod(item.periodDays)} desde hoy.`);
 
   if (!st) {
+    reveal(c);
     showEnd(true);
     return;
   }
@@ -325,19 +326,28 @@ async function openRun(item) {
   st.setReveal(c.maxDay);
   followDate();
   applyInsets();
-  runEl.classList.remove('faded');
-
-  if (reducedMotion.matches) {
-    setP(1, { animate: false });
-    return;
-  }
-  setP(0, { animate: true });
+  // el estado inicial (números, línea de tiempo, figuras), sin animaciones, todavía oculto
+  setP(reducedMotion.matches ? 1 : 0, { animate: false });
+  await st.warmUp();
+  if (current !== c) return;
+  reveal(c);
+  if (reducedMotion.matches) return;
+  // la figura de hoy se arma pieza por pieza, ya a la vista
+  st.replayIntro();
   showHint();
   // si no hace nada, arranca solo (como la animación de antes)
   c.autoplay = setTimeout(() => {
     if (current === c && !c.touched) play(true);
   }, 3200);
   playBtn.focus({ preventScroll: true });
+}
+
+/** Muestra la corrida de una vez: calendario, números, línea de tiempo y botones juntos. */
+function reveal(c) {
+  if (current !== c) return;
+  runEl.classList.remove('loading', 'faded');
+  runEl.classList.add('from-pick');
+  setTimeout(() => runEl.classList.remove('from-pick'), 700);
 }
 
 /** Lleva la corrida al punto p de la curva. */
@@ -928,7 +938,7 @@ function closeRun() {
   pickToken++;
   closePicker();
   picker.reset();
-  runEl.classList.remove('from-pick');
+  runEl.classList.remove('from-pick', 'loading');
   closeRunState();
   if (stage) {
     stage.pause();
