@@ -23,6 +23,18 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/src/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      // La portada espera a la tipografía (como mucho 1,2 s) para no cambiar de letra a la vista.
+      // Va después de la hoja de estilos: así el navegador ya conoce la @font-face de Geist.
+      (function (d) {
+        var h = d.documentElement;
+        var done = function () { h.classList.remove('wf-wait'); };
+        if (!d.fonts || !d.fonts.load) return;
+        h.classList.add('wf-wait');
+        setTimeout(done, 1200);
+        Promise.all([d.fonts.load('900 1em Geist'), d.fonts.load('400 1em Geist')]).then(done, done);
+      })(document);
+    </script>
   </head>
   <body>
     <header class="hero" id="intro">

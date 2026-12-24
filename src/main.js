@@ -49,7 +49,10 @@ const fontReady = Promise.race([
   new Promise((r) => setTimeout(r, 2500)),
 ]).catch(() => {});
 
-// La figura de la portada se carga después de pintar el texto.
+// La figura de la portada: el código empieza a bajar ya, y se arma cuando el navegador está libre.
+const heroModule = import('./scene/hero.js');
+heroModule.catch(() => {}); // si falla, startHero muestra la figura de respaldo
+
 function heroFallback() {
   $('#hero-canvas').hidden = true;
   $('#hero-fallback').hidden = false;
@@ -59,12 +62,15 @@ function heroFallback() {
 async function startHero() {
   let HeroStage;
   try {
-    ({ HeroStage } = await import('./scene/hero.js'));
+    ({ HeroStage } = await heroModule);
     await fontReady;
     hero = new HeroStage($('#hero-canvas'), { items, today: todayUTC(), reducedMotion: reducedMotion.matches });
     hero.setSuspended(!runEl.hidden);
     hasWebGL = true;
     if (import.meta.env.DEV) window.__hero = hero;
+    // el lienzo aparece con un fundido cuando ya tiene dibujado el calendario, no de golpe
+    await Promise.race([new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))), new Promise((r) => setTimeout(r, 150))]);
+    $('#hero-canvas').classList.add('is-ready');
   } catch (e) {
     console.warn('La portada se muestra sin 3D', e);
     heroFallback();

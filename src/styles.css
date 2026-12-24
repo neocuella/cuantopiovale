@@ -2703,3 +2703,20 @@ a {
     background: var(--accent);
   }
 }
+
+/* ——— Portada al cargar: el texto espera a la tipografía (lo controla un script en el <head>) y
+   el calendario 3D entra con un fundido cuando ya está dibujado. ——— */
+.hero-grid,
+.hero-nav {
+  transition: opacity 0.35s ease;
+}
+html.wf-wait .hero-grid,
+html.wf-wait .hero-nav {
+  opacity: 0;
+}
+.hero-canvas {
+  opacity: 0;
+}
+.hero-canvas.is-ready {
+  opacity: 1;
+}
